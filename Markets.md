@@ -6,25 +6,30 @@ All of them seem to repurpose a user ID for various things.  I'd recommend makin
 
 The iTunes store is the worst, and the slowest.  For instance, Cocos2D automatically named the output 'Example iOS.ipa'.  If an app has 'iOS' in the name, the app store rejects it... except it takes a whole week for them to reject it and get back to you, and then another whole week to look at it again.  Plus, just renaming the app invalidates its signature, just so you know.  I had to re-create the project from a fresh 'cocos new' invocation, and patch it back together, to fix it.
 
-iTunes
+##iTunes (iOS)
+
 https://developer.apple.com
+
 https://itunesconnect.apple.com/WebObjects/iTunesConnect.woa
 
 Wants an Apple ID.  Then you can pay your $99.
 
-Google Play
+##Google Play (Android)
+
 https://play.google.com/apps/publish
 
 Wants a Google ID.  Then you can pay your $20.
 
-Amazon Store (Android)
+##Amazon Store (Android/Web)
+
 https://developer.amazon.com/
 
 Wants an Amazon ID.  Then you can pay your $20.
 
 Amazon also appears to have 'web apps', which the js end should work with.
 
-Microsoft
+##Microsoft (Windows/Windows Mobile)
+
 https://appdev.microsoft.com/StorePortals/en-us/account/signup/start
 
 Wants a Microsoft ID.  Then you pay your $19.
