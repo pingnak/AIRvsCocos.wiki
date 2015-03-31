@@ -90,20 +90,3 @@ http://help.adobe.com/en_US/flex/using/WS2db454920e96a9e51e63e3d11c0bf60546-7ff2
 
 It works in 'regular' actionscript source code.  I don't understand what Adobe loves so much about that abominable 'mxml' script that they dump all of their examples into, but whatever.  It's still readable, between the crud.
 
-##Submitting To Markets
-
-Every store is different.  Google Play and iTunes allow you to delegate individuals to do work for you.  Mostly, if an app works on Google Play, it will work on Amazon, too.
-
-The iTunes store is the worst, and the slowest.  For instance, Cocos2D automatically named the output 'Example iOS.ipa'.  If an app has 'iOS' in the name, the app store rejects it... except it takes a whole week for them to reject it and get back to you, and then another whole week to look at it again.  Plus, just renaming the app invalidates its signature, just so you know.  I had to re-create the project from a fresh 'cocos new' invocation, and patch it back together, to fix it.
-
-iTunes
-https://itunesconnect.apple.com/WebObjects/iTunesConnect.woa
-
-Google Play
-https://play.google.com/apps/publish
-
-Amazon Store (Android)
-https://developer.amazon.com/
-
-Microsoft
-https://appdev.microsoft.com/StorePortals/en-us/account/signup/start
