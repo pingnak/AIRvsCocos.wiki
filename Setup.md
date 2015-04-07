@@ -144,19 +144,23 @@ How cheap are terabytes of storage on external media?  Super cheap!  There's no 
 
 Back it up properly. Nobody likes getting a bunch of stray bits and pieces, and a job of piecing a game back together from that. Back up the PDF files with the layers. Back up the raw sound and music multitrack projects with their samples.  The 3D models and meshes and textures and animations in the original format.  Back up the tools that know how to open it all, without *importing* 'old' data (in a buggy way), as well. Or you (or someone else) will suffer. It'll certainly cost a lot less to make that 'minor update', or rebuild to support a new platform, later on.
 
-**VirtualBox**: Open source, so it will never disappear.
+**VirtualBox** is Free, Open Source Software, so it will never disappear.  Even if Oracle has yet another big fit of stupiditis, it will just be forked.  It has in fact already been forked.
 
 https://www.virtualbox.org/
+
+https://github.com/vboxme/Portable-VirtualBox
+
+http://www.twistedlincoln.com/projects/icebox-virtual-machine
 
 **Parallels** is long established on OS X.  Really nice integration.  You need this,
 if you have a Mac.
 
 https://www.parallels.com/
 
-**VMWare**.  Been around a long, long time.
+**VMWare** has been around a long, long time.
 
 http://www.vmware.com/
 
-**Microsoft's Virtual PC**  I can't guarantee they'll continue to support it in six months, or make you pay to use it later, or whether it will support your older VM files, later on.  Long, bitter experience as a Microsoft developer taught that this is just how they tend to operate with these 'accessories' to their OS.  It will work, right now, for now, and probably work well, like all of their developer tools.  For now.  Roll the dice on whether this is a good tool to choose, for 'the future'?  Not me.
+**Microsoft's Virtual PC**  I can't guarantee they'll continue to support it in six months, or make you pay to use it later, or whether it will support your older VM files, later on.  Long, bitter experience as a Microsoft developer taught that this is just how they tend to operate with these 'accessories' to their OS.  It will work, right now, for now, and probably work well, like all of their developer tools.  For now.  Roll the dice on whether this is a good tool to choose, for 'the future'?  Not me.  Too much scar tissue from being burned.
 
 http://www.microsoft.com/en-us/download/details.aspx?id=3702
