@@ -28,7 +28,7 @@ The single most awful thing, was watching the content of the 'src' folder disapp
 
 In the past, using various 'wizzard' tools, but supporting a client who was... not very technical, but insisted on 'build requirements', I kept two copies of the source.  One version that I used, with all kinds of useful 'magic', like code generation from macro templates, and another version that it made, that conformed to their precise requirements for an absolutely crappy development environment.  I got away with it, because they really couldn't tell the code was preprocessed and pretty-printed.
 
-So, for Cocos2d-js, I added an ant script on top of the Cocos invocation, and treat the entire Cocos project folder (made with 'Cocos New').  
+So, for Cocos2d-js, I added an ant script on top of the Cocos invocation, and treat the entire Cocos project folder (made with 'Cocos New') as an 'intermediate' build stage.
 
 * Pull out the icons and android manifest to a 'myframeworks' folder, and publish them back to where 'cocos compile' is looking for them.
 
