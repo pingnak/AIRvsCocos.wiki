@@ -6,7 +6,7 @@ Run 'ant -f setup.xml', and go have lunch, or watch TV, or something.
 
 Finish the Android SDK downloads in its tool, if you're working with Android (and take another break).
 
-In the Cocos folder, run 'ant init'.  This builds a Cocos project, is pretty quick, relative to the other steps.
+In the Cocos folder, run 'ant init'.  This builds a Cocos project, it is pretty quick, relative to the other steps.
 
 ##JAVA JDK
 
