@@ -84,6 +84,7 @@ http://www.adobe.com/devnet/air/air-sdk-download.html
 * Lots of plugins and support
 * Plays well with Adobe Flash (any version you have)
 * No need to deal with lots of external libraries/toolkits, to build.
+* Builds quickly
 
 ###Cons
 * Quietly dropped Linux support a few years back, so there goes Steam, as a target.
