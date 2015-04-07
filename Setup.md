@@ -1,3 +1,5 @@
+Always, always, always review scripts, before you run them.  Even these.
+
 ## Super Brief Version:
 
 Get the latest 'Apache Ant' working.
@@ -14,7 +16,7 @@ JAVA JDK required by ant, almost almost all of the other krazy-glue, too.  It is
 
 https://www.java.com/en/download/faq/develop.xml
 
-For OS X, see the notes about AIR, for another runtime that you may want or need.
+For OS X+AIR, see the notes about another JAVA runtime that you may want or need.
 
 ## Apache Ant
 
