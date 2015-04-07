@@ -1,3 +1,5 @@
+Always, always, always review scripts, before you run them.  Even these.
+
 The 'build.properties' files contain a ton of customization options.  The kinds of options that you will NEED to change, for your own app.  Pay heed to the build file comments about ~/ant/build.properties.  Especially in regards to passwords and certificates, or custom debug settings on different peoples' devices, if you're in a 'team' environment.
 
     <property file="${user.home}/ant/build.properties"/>
