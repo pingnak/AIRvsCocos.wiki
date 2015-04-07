@@ -2,7 +2,7 @@
 
 Get the latest 'Apache Ant' working.
 
-Run 'ant setup.xml', and go have lunch, or watch TV, or something.
+Run 'ant -f setup.xml', and go have lunch, or watch TV, or something.
 
 Finish the Android SDK downloads in its tool, if you're working with Android (and take another break).
 
