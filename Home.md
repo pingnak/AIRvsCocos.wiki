@@ -2,7 +2,7 @@
 
 ##Introduction/History
 
-Overall this package came from a compromise.  I had a finished project in Cocos2D-js-v3.3, but I couldn't get an 'AdMob' plugin to work in a timely fashion.  Google recommended a tool, completely in Chinese.  I tried several versions of Android NDK/SDK, and versions of Cocos2D-js, and the permutations thereof.  Nothing worked.
+Overall this package came from a compromise.  I had a finished project in Cocos2D-js-v3.3, but I couldn't get an 'AdMob' plugin to work in a timely fashion.  Google recommended a tool, completely in Chinese.  I tried several versions of Android NDK/SDK, and versions of Cocos2D-js, every available example on the web, and the permutations thereof.  Nothing worked.
 
 So I ended up porting the whole thing to Flash, in about four days, and using a commercial library to do it.  It was quicker than solving an 'impossible' problem, that nobody else had any solution to.  
 
