@@ -1,8 +1,6 @@
 ## Virtual Machines
 
-It's super convenient to have a virtual machine, especially when performing cross-platform development.  
-
-VirtualBox (free) works on all platforms, while inexpensive programs, like Parallels (Mac) work really well.  Setting up a game project, and building/testing on multiple platforms is a big enough job, without setting up multiple, physical computers.
+It's super convenient to have a virtual machine, especially when performing cross-platform development.  Setting up a game project, and building/testing on multiple platforms is a big enough job, without setting up multiple, physical computers, to do it.
 
 Also, a virtual machine makes an excellent project backup. After you put those man-years of time and bushels of cash, blood sweat and tears into developing something... about three years is the limit. That is, before the latest compilers think your 'old' code is full of errors, the tools, and everything else related to the project either can't be found, or can't be installed on a modern machine anymore, and a thousand other woes beset attempting to resurrect that 'old' project.  If you're unlucky, this can actually happen right away.
 
