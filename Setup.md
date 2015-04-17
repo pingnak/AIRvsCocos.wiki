@@ -93,9 +93,17 @@ Each build.xml has a build.properties.  In there, you can rename the project, se
 
 If I haven't updated this project in a while, you'll probably want to update setup.xml and setup.properties.  It's mostly just a list of things, to download and unpack, then generate some definitions for Ant scripts and shell scripts to use.  Once you get past the ugly, it is pretty straight-forward.
 
+The files are kept with the project, instead of being made 'global' for your system.  This way you can work on a 'current' game, and 'older' games, with the version of Cocos and all of the SDKs/APIs that you originally built that 'older' game on.
+
+If you're making another project at the same time, you can copy the depends file/folder into that one, instead of re-downloading them.  Or copy from your own backups, since download links come with no guarantee that they'll still exist, later on.
+
 ### AIR
 
 The deploy folder is a bit busy.  I just dumped everything in there, wholesale, including the build outputs.  The 'Descriptor-*.xml' files set up platform specific details.  The individual platform folders are for your icons and whatever other platform-specific resources get packaged into the app.
+
+For the 'native' AIR installer, you need to run Windows/OS X to get one or the other.  Android/iOS and AIR apps (that rely on Adobe AIR already being installed) builds don't care what platform they are built on.
+
+I include AIR because it's not only an alternative for building iOS/Android/PC/Mac things, but also because it is handy for building tools, like ones to export 2D artwork from Flash.
 
 ### Cocos
 
