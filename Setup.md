@@ -2,77 +2,107 @@ Always, always, always review scripts, before you run them.  Even these.
 
 ## Super Brief Version:
 
+As with any project full of scripting, review those ant build.xml scripts and any shell scripts, before running any of them them.
+
 Get the latest 'Apache Ant' working.
 
-Run 'ant -f setup.xml', and go have lunch, or watch TV, or something.
+In the AIRvsCocos folder, run 'ant -f setup.xml', verify that it got started, and go have lunch, or watch TV, or something.  It will take a while.
 
 Finish the Android SDK downloads in its tool, if you're working with Android (and take another break).
 
-In the Cocos folder, run 'ant init'.  This builds a Cocos project, it is pretty quick, relative to the other steps.
+In the Cocos folder, run 'ant init'.  This builds a Cocos project, it is pretty quick, relative to the other steps, but slow on a mechanical hard disk, or over a network connection (some virtual machines treat their connections to 'host drives' as virtual network connections - unbelievably slow ones).
+
+If you're targeting iOS, there are extra hoops to jump through, to make iOS certificates work with each.  On the AIR side, you need to get that '.mobileprovision' file, and make a '.p12' file from your developer certificate.  Then you can build under OS X or Windows.  On the Cocos side, you first need a Mac/OS X machine, and install Xcode from the App Store, along with some tinkering in Xcode's GUI, to configure developer key and mobileprovision, once that project is set up.
+
+In both the AIR and Cocos folders, run 'ant all'.  Type 'ant -p' to get a list of build targets.  
 
 ##JAVA JDK
 
-JAVA JDK required by ant, almost almost all of the other krazy-glue, too.  It is probably already installed, but if not, get it from here...
+JAVA JDK required by ant, and almost almost all of the other krazy-glue, too.  It is probably already installed, but if not, get it from here...
 
 https://www.java.com/en/download/faq/develop.xml
 
-For OS X+AIR, see the notes about another JAVA runtime that you may want or need.
+Also, add that 'C:\Program Files\Java\jdk1.8.0_45\bin' (or wherever 'bin') folder, from wherever JAVA JDK installed its self.  That contains some extra, useful tools, especially 'keytool', which can be used to generate the self-signed certificate for Android.
+
+For OS X+AIR, see the notes about another JAVA runtime that you may want or need, for compatibility with the AIR tools that Adobe has decided not to keep up-to-date.
 
 ## Apache Ant
 
-Download and install Apache ANT first.  
-
 http://ant.apache.org/
+
+### OS X
+
+I recommend Homebrew, from http://brew.sh/
+
+It requires Xcode, but since the iOS and OS X builds also do, you'll need to do this step anyway.  Xcode is installed from the 'App Store', buried under that Apple icon on the left edge of the menu bar.
+
+Once you've installed Xcode and ant, and gotten a clean bill of health from 'brew doctor', type...
+
+brew install ant
+
+Recommended: 
+
+brew install ant imagemagick pngquant optipng sox lame ideviceinstaller
+
+If you already have 'MacPorts' installed, it's much the same as 'Homebrew', do it that way, if you like.
+
+https://www.macports.org
+
+### Windows
+
+What would any conglomeration of build tools be, without a special, dedicated setup instructions for backslashes and several completely different, wonky shells and GUI-only configuration?
+
+To build any Windows native targets, Cocos2D requires Windows Vista or later, running Visual Studio 2012, or later. In practice, it complained specifically for 2011, 2012, when building. If you're just targeting Web/Android, you don't need it. Also note that the 'Community' edition ONLY supports Win32.
+
+http://www.cocos2d-x.org/wiki/Cocos2d-x
+
+https://ant.apache.org/manual/platform.html
+
+You'll have to do this manually.  Unzip the Ant binary distribution somewhere, wherever you're going to keep it, and add it to your PATH (Control Panel->'Edit the system environment variables', then add something like '%Path%;C:\config\apache-ant-1.9.4\bin;C:\Program Files\Java\jdk1.8.0_45\bin' to the 'User variables for...' pane).  
+
+Don't go looking for a 'Windows installer' for Ant, or really any free tools.  Practically everything good and free and open source and beautiful in the world has a third party 'Windows Installer' tacked onto it by creeps.  It will probably be chock full of malware, to turn it all into... poop.  Take the extra time to find the *actual* home page of the project site, and only get the software from there.
+
+###Debian Linux (Certain versions of Ubuntu only, in actual practice):
+
+sudo apt-get install ant
+
+Recommended: 
+
+sudo apt-get install audacity ant imagemagick pngquant optipng sox lame audacity ideviceinstaller  
 
 ## Other Recommended Tools
 
 https://github.com/libimobiledevice/ideviceinstaller
 
+A third-party tool, to load ipa files on your iThings.  It will only work for debug and 'ad hoc', so don't get excited, pirates.  Very useful for testing and for setting up company phones with their internal software.  Way easier than jumping through the iTunes flaming hoops.
+
+I was unable to make this build with Visual Studio (free).  I would definitely *not* recommend you search further abroad for 'installers', because of the number of 'helpful' creeps who install malware as the cost of tacking their Windows installers onto free products.
+
+However, as a work-around, you might be able to create a 'scratch' Windows virtual machine, that reverts its settings each time it is shut down.  You could install it to that, copy the executable (all you should need) to your 'real' windows session (or 'real' development virtual machine), and it *might* be OK.  Most of them don't build their malware into the product.  
+
 http://www.imagemagick.org/
+
+Script/batch tools, to do operations on images.  I don't even know where to begin.  You'll have thousands of images to tweak.  This does *almost* everything.  Extremely quick, especially compared to Photoshop scripting.
 
 http://pngquant.org/
 
+A nice, simple tool to quantize (reduce 24 bit to 8 bit) pngs.  Lossy, but usually good results.
+
 http://optipng.sourceforge.net/
+
+Another nice, simple tool to automatically try out various (mostly lossless) compression techniques on png files to find the smallest result, and strip excess metadata off of them.
 
 http://sox.sourceforge.net/
 
+Similar to ImageMagick, except for sounds.  Converts one kind of sound file to another, stereo to mono, different bit rates, etc.  If you receive your sounds and music in 32 bit float WAV files, and nobody else can do anything with this pointlessly huge and alien format, this can convert it to something that your tools CAN open.  And in a script, where you don't have to dink with settings in a GUI, over and over again, if there are hundreds or thousands of them.
+
 http://lame.sourceforge.net/
+
+LAME Ain't an MP3 Encoder... but that's what it does.  A really good one to have.  Test the advanced settings thoroughly with your supported browsers, though.  Not every browser's MP3 player can play every interesting combination of settings.  Things like extremely low or variable bit rates, and mono output work on *almost* everything... but not on every browser.
 
 http://audacity.sourceforge.net/ (The only GUI tool in the list)
 
-###ANT for Windows
-
-https://ant.apache.org/manual/platform.html
-
-You'll have to do this one step manually.  Unzip it somewhere, and add it to your PATH.  Don't go looking for a 'Windows installer'.  Practically everything good and free and open source and beautiful in the world has a third party 'Windows Installer' tacked onto it, that is chock full of malware, to turn it all into... poop.
-
-To build any Windows native targets, Cocos2D requires Windows Vista or later, running Visual Studio 2012, or later. In practice, it complained specifically for 2011, 2012, when building. If you're just targetting Web/Android, you don't need it. Also note that the 'Community' edition ONLY supports Win32.
-
-http://www.cocos2d-x.org/wiki/Cocos2d-x
-
-###ANT for OS X 
-
-I can't recommend Homebrew enough, for these things...
-
-http://brew.sh/
-
-brew install ant
-
-Recommend: 
-
-brew install ant imagemagick pngquant optipng sox lame ideviceinstaller
-
-If you already have 'MacPorts' installed, do it that way.
-
-https://www.macports.org
-
-###Debian Linux (Ubuntu/Mint/etc.):
-
-sudo apt-get install ant
-
-Recommend:
-
-sudo apt-get install audacity ant imagemagick pngquant optipng sox lame audacity ideviceinstaller  
+This comes with a GUI.  It's a multi-channel sound editing tool, with lots of effects and features.  Easy to learn, easy to use.
 
 ##Initial Setup
 
