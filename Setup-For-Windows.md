@@ -20,7 +20,7 @@ You have to do this through 'Control Panel'.
 
 Open Control Panel, squint real hard at the tiny text, and find 'Edit the system environment variables' (or type 'path' into the search box, if you have one).  If you have a 'My Computer' icon on your desktop, right-click on that, system settings, 'Advanced' system settings.
 
-Add something like '%Path%;C:\config\apache-ant-1.9.4\bin;C:\Program Files\Java\jdk1.8.0_45\bin' to the 'User variables for...' pane).  Not in the 'System' pane.  It will work there, but it's a lot of clutter to scroll through on a one line editable field that they sadistically provide, here.
+Add something like 'C:\config\apache-ant-1.9.4\bin;C:\Program Files\Java\jdk1.8.0_45\bin;%Path%' to the 'User variables for...' pane).  Not in the 'System' pane.  It will work there, but it's a lot of clutter to scroll through on a one line editable field that Microsoft sadistically provides, here.  The JDK needs to appear before JRE in the path.
 
 ## Apache Ant
 
