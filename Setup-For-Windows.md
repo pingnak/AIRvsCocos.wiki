@@ -28,7 +28,13 @@ https://ant.apache.org/manual/platform.html
 
 You'll have to do this all manually.  Unzip the Ant binary distribution somewhere, wherever you're going to keep it, and add it to your Path.
 
+## Visual Studio Community 2013
+
+https://www.visualstudio.com/products/ (in the 'Downloads' tab)
+
+With a freshly baked Windows 7 virtual machine, Visual Studio 2013 Community won't install on Windows 7.  It wants SP1, so be sure to install that through Windows Update.
+
 ## 'Helpful' installers
 
-Don't go looking for a 'Windows installer' for Ant, or really any free tools.  Practically everything good and free and open source and beautiful in the world has a third party 'Windows Installer' tacked onto it by creeps.  It will probably be chock full of malware, to turn it all into... poop.  Take the extra time to find the *actual* home page of the project site, and only get the software from there.
+Don't go looking for a 'Windows installer' for Ant, or really any free tools.  Practically everything good and free and open source and beautiful in the world has a third party 'Windows Installer' tacked onto it by creeps.  It will probably be chock full of malware, to turn it all, including your computer into... poop.  Take the extra time to find the *actual* project home web site, and only get the software from there.
 
