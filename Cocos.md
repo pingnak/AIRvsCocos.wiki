@@ -12,7 +12,15 @@ ant all
 
 This will build all of the targets that your platform can build.  
 
-# Where To Find Things
+## Configuring build.xml and build.properties
+
+You'll probably want to remove targets that you won't be building from the build.xml.  If you don't like the way cocos or I launch it, change it.  I was only able to build the win32 target for Windows (since Microsoft wants a fortune for 'full' Visual Studio), and have not yet tested the native Linux target, except to build Android with it.  I didn't have the right VM set up.  When Cocos2d-js says 'At least Ubuntu 14.xxyyzz', they really mean *that version, and only that version*.  It should be straight-forward to set up a VM just for this.
+
+The build.properties has most of the configuration details set up in it.  Set it up for your game.
+
+There are some build.preprocess.xml, build.debug.xml and build.release.xml files, that are defined as entities and token-pasted into the build script copies of source files, as regular expression substitutions.  If you're just going to make a constant, put it into build.preprocess.xml.  The debug/release versions are for selectively adding/removing code for those general cases.  Pay attention especially to the code in build.xml that constructs the project.json.  You may wish to add/remove dependencies for your game.
+
+## Where To Find Other Things
 
 The Cocos content goes into a sub-folder, named the same as your project.  Treat the whole thing as 'intermediate files'.  Use the 'src' and the 'res' and the 'myframeworks' folders in the root.  The 'resource.js' and 'project.json' files are generated automatically for each build, and the files are copied+preprocessed into the appropriate locations.
 
