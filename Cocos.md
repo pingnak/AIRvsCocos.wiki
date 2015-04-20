@@ -12,6 +12,16 @@ ant all
 
 This will build all of the targets that your platform can build.  
 
+# Where To Find Things
+
+The Cocos content goes into a sub-folder, named the same as your project.  Treat the whole thing as 'intermediate files'.  Use the 'src' and the 'res' and the 'myframeworks' folders in the root.  The 'resource.js' and 'project.json' files are generated automatically for each build, and the files are copied+preprocessed into the appropriate locations.
+
+The various icons and details come out from the 'myframeworks' folder, into the variously platform named folders, where you can maintain them.  Add these to version control.  Also, make any changes to 'AndroidManifest.xml' that you need to, if you're going to make an Android build.
+
+The Android build is the only 'universal' build that works on all development platforms supported by Cocos2d-js.  The Cocos\myframeworks\android contains *your* copy of the AndroidManifest and your android key.
+
+For iOS, there is an Xcode project buried in the Cocos\'Example'\frameworks\runtime-src\proj.ios_mac folder.  Under OS X, you'll need to import your mobileprovision and developer certificate, and tweak a few settings in there, especially when you finally get to submitting it to the iTunes store.
+
 # Managing Change With 'ant init'
 
 If you make seemingly minor changes *after* you've built the project, it will break things.  There's no way to 'clean up' or repair the build through Cocos.  Moving/renaming folders, like someone else checking out the project, and attempting to build it, will also cause Cocos to break.
