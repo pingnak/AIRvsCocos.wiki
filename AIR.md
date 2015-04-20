@@ -19,7 +19,7 @@ There are a couple of more things you might have to do with AIR.
 
 Type 'fdb'.  If you see a complaint about it not having a 32 bit JAVA runtime, you have more steps.
 
-On OS X, go get a Java runtime from https://support.apple.com/kb/DL1572?locale=en_US
+On OS X, go get a 32 bit Java runtime from https://support.apple.com/kb/DL1572?locale=en_US
 
 On Windows, google a bit.  You'll find a 32 bit version that should be usable.
 
