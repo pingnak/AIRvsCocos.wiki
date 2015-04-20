@@ -35,11 +35,13 @@ For iOS, there is an Xcode project buried in the Cocos\'Example'\frameworks\runt
 
 # Managing Change With 'ant init'
 
-If you make seemingly minor changes *after* you've built the project, it will break things.  There's no way to 'clean up' or repair the build through Cocos.  Moving/renaming folders, like someone else checking out the project, and attempting to build it, will also cause Cocos to break.
+If you make seemingly minor changes *after* you've built the project, it will often break things.  There's no way to 'clean up' or repair the build through Cocos.  Moving/renaming folders, like someone else checking out the project, and attempting to build it, will also cause Cocos to break.
 
-If that Cocos2d project melts down, or you're changing settings, or you want to move it somewhere else, you can always delete that 'Example' folder, and run 'ant init' on it, again.  That is part of the reason why it's structured this way.  The other part, was that Cocos literally moves around the contents of its 'src' folder, while building.  If you interrupt a build (or attempt multiple concurrent builds), the contents of that 'Example/src' folder can turn up *empty*.  How scary is that?  Even with version control, it can be hours between check-ins.
+Except you can always invoke 'ant init' again.  Just blow away the whole 'Example' folder, and you can have a fresh build.  You'll still have to go in and dink a couple of things in XCODE, if you're doing iOS stuff, but that's about it.
 
-Another reason it's structured this way is that once you've built a couple of different kinds of platforms, there will be tens of thousands of files and gigabytes of content in there.  Even if you painstakingly included/excluded all of the right files, just scanning it for differences takes a long time.  Your editor or version control or IDE's 'Project Tree' will be negatively impacted with all of that stuff in there.  Besides, they wouldn't be the 'right' files on someone else's computer, anyway.
+If that Cocos2d project melts down, or you're changing settings, or you want to move it somewhere else, you can always delete that 'Example' folder, and run 'ant init' on it, again.  That is part of the reason why it's structured this way.  The other part, was that Cocos literally moves around the contents of its 'src' folder, while building.  If you interrupt a build (or attempt multiple concurrent builds), the contents of that 'Example/src' folder can turn up *empty*.  How scary is that?  Even with version control, it can be hours between check-ins.  Interrupting builds often made later builds break, too.
 
-So, I copy/preprocess content into the 'Example' project folder, and copy the results out.
+Another reason it's structured this way is that once you've built a couple of different kinds of platforms, there will be tens of thousands of files and gigabytes of intermediate content buried in there.  Even if you painstakingly included/excluded all of the right files, just scanning it for differences takes a long time.  Your editor or version control or IDE's 'Project Tree' will be negatively impacted with all of that stuff in there.  Besides, they wouldn't be the 'right' files with the right paths, on someone else's computer, anyway.  Or maybe your own computer, at some future date.
+
+So, I copy/preprocess content into the 'Example' project folder, and copy the results out, and treat it all as 'intermediate junk'.
 
