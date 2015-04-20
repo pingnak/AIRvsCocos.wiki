@@ -22,6 +22,9 @@ The Android build is the only 'universal' build that works on all development pl
 
 For iOS, there is an Xcode project buried in the Cocos\'Example'\frameworks\runtime-src\proj.ios_mac folder.  Under OS X, you'll need to import your mobileprovision and developer certificate, and tweak a few settings in there, especially when you finally get to submitting it to the iTunes store.
 
+#
+
+
 # Managing Change With 'ant init'
 
 If you make seemingly minor changes *after* you've built the project, it will break things.  There's no way to 'clean up' or repair the build through Cocos.  Moving/renaming folders, like someone else checking out the project, and attempting to build it, will also cause Cocos to break.
