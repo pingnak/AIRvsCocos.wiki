@@ -17,13 +17,58 @@ If you're targeting iOS, there are extra hoops to jump through, to make iOS cert
 In both the AIR and Cocos folders, run 'ant all'.  Type 'ant -p' to get a list of build targets.  
 
 
-## Specific Versions
+## OS Specific Setup
 
 [Setup for OS X](https://github.com/pingnak/AIRvsCocos/wiki/Setup-For-OS-X)
 
 [Setup for Windows](https://github.com/pingnak/AIRvsCocos/wiki/Setup-For-Windows)
 
 [Setup for Linux](https://github.com/pingnak/AIRvsCocos/wiki/Setup-For-Linux)
+
+##Initial Setup
+
+Once you have a local copy of this project through git, run the 'setup' script.  Give the setup.properties and setup.xml a quick review.  The setup.xml mostly downloads and unzips things that are listed in the setup.properties.
+
+ant -f setup.xml
+
+The download is huge, and so are the file extractions.  "But the program will take me a little while to run."  At least you didn't have to do them all by hand, while glued to the computer.  Ant can't resume a download or 'fix' an archive, if you interrupt it.  So you'll have to clean out any intermediate, half finished downloads stuff in the depends folder, if you stop it, or your web connection gets dropped.  This will make creating the 'right' environment a lot easier, later on.  If you were clever, or at least *not stupid*, you will also back up what this downloads, somewhere.  Terabytes of backup are dirt cheap.  There's no excuse not to make snap shots of the whole project.  Especially since there is no day to day guarantee that the links defined in setup.properties will still be good, let alone a year from now.
+
+The setup script will generate a configuration for ANT, and a 'configure' script, to run from your shell.  The script is just there to be 'handy', so that you can use what you downloaded for other builds.  Use 'source configure.sh', to load that configuration into BASH, or the like, or invoke 'configure.bat', for Windows CMD shell.  You don't need to do anything with it, to use the ant build.xml in either subdirectory.
+
+At the end of the script, it will launch the 'android' tool, to pick out and download other bits of the Android SDK, for the Cocos2D side of things, and review what you got, by default. For instance, you need Android 5.0 SDK, or later, to support 64 bit runtime. The iOS side has similar requirements 5.1.1 was the first version compatible with an iPad. The Cocos2d project has earlier iOS and Android SDK targets configured, and the respective app stores will bounce it as soon as you try to submit, if you leave it configured the default way.
+
+To re-generate just the configuration files, or re-launch the Android tools...
+
+ant -DJustConfigure=true -f setup.xml 
+
+I have verified that you can safely 're-extract' the Android zip on to of its destination, without losing the extra bits and pieces that you downloaded with their tools.
+
+Exclude the 'depends' folder from version control, and your project IDE/editors.  It's just huge, and contains tens of thousands of files.  Back it up separately from version control.  All of your team can run the script to set up the same environment.  
+
+You can copy the archive files back to the depends folder at a later date, and run the script, even if the original links stopped working.  
+
+Doing it like this allows you to work on new stuff and old stuff at the same time, without the various libraries conflicting with each other, or trying to build 'the old version' with new tools.  Though the Windows/OS X/iOS builds are hopeless for that, without an archived virtual machine.
+
+### Customizing Things
+
+Each build.xml has a build.properties.  In there, you can rename the project, set up details for the project, custom build settings, etc.  Lots of code comments in there, and the build.xml.
+
+### Fixing setup.xml, setup.properties
+
+If I haven't updated this project in a while, you'll probably want to update setup.xml and setup.properties.  It's mostly just a list of things, to download and unpack, then generate some definitions for Ant scripts and shell scripts to use.  Once you get past the ugly, it is pretty straight-forward.
+
+The downloaded and extracted files are kept with the project, instead of being made 'global' for your system.  This way you can work on a 'current' game, and 'older' games, with the right version of Cocos and all of the SDKs/APIs that you originally built that 'older' game on.
+
+If you're making another project at the same time, you can copy the depends file/folder into that one, instead of re-downloading them.  Or copy from your own backups, since download links come with no guarantee that they'll still exist, later on.
+
+## AIR Setup
+
+Go to the [AIR Setup](https://github.com/pingnak/AIRvsCocos/wiki/AIR) page for more details.
+
+## Cocos Setup
+
+Go to the [Cocos Setup](https://github.com/pingnak/AIRvsCocos/wiki/AIR) page for more details.
+
 
 ## Other Recommended Tools
 
@@ -58,60 +103,4 @@ LAME Ain't an MP3 Encoder... but that's what it does.  A really good one to have
 http://audacity.sourceforge.net/ (The only GUI tool in the list)
 
 This comes with a GUI.  It's a multi-channel sound editing tool, with lots of effects and features.  Easy to learn, easy to use.
-
-##Initial Setup
-
-Once you have a local copy of this project through git, run the 'setup' script.  Give the setup.properties and setup.xml a quick review.  The setup.xml mostly downloads and unzips things that are listed in the setup.properties.
-
-ant -f setup.xml
-
-The download is huge, and so are the file extractions.  "But the program will take me a little while to run."  At least you didn't have to do them all by hand, while glued to the computer.  Ant can't resume a download or 'fix' an archive, if you interrupt it.  So you'll have to clean out any intermediate, half finished downloads stuff in the depends folder, if you stop it, or your web connection gets dropped.  This will make creating the 'right' environment a lot easier, later on.  If you were clever, or at least *not stupid*, you will also back up what this downloads, somewhere.  Terabytes of backup are dirt cheap.  There's no excuse not to make snap shots of the whole project.  Especially since there is no day to day guarantee that the links defined in setup.properties will still be good, let alone a year from now.
-
-The setup script will generate a configuration for ANT, and a 'configure' script, to run from your shell.  The script is just there to be 'handy', so that you can use what you downloaded for other builds.  Use 'source configure.sh', to load that configuration into BASH, or the like, or invoke 'configure.bat', for Windows CMD shell.  You don't need to do anything with it, to use the ant build.xml in either subdirectory.
-
-At the end of the script, it will launch the 'android' tool, to pick out and download other bits of the Android SDK, for the Cocos2D side of things, and review what you got, by default. For instance, you need Android 5.0 SDK, or later, to support 64 bit runtime. The iOS side has similar requirements 5.1.1 was the first version compatible with an iPad. The Cocos2d project has earlier iOS and Android SDK targets configured, and the respective app stores will bounce it as soon as you try to submit, if you leave it configured the default way.
-
-To re-generate just the configuration files, or re-launch the Android tools...
-
-ant -DJustConfigure=true -f setup.xml 
-
-I have verified that you can safely 're-extract' the Android zip on to of its destination, without losing the extra bits and pieces that you downloaded with their tools.
-
-Exclude the 'depends' folder from version control, and your project IDE/editors.  It's just huge, and contains tens of thousands of files.  Back it up separately from version control.  All of your team can run the script to set up the same environment.  
-
-You can copy the archive files back to the depends folder at a later date, and run the script, even if the original links stopped working.  
-
-Doing it like this allows you to work on new stuff and old stuff at the same time, without the various libraries conflicting with each other, or trying to build 'the old version' with new tools.  Though the Windows/OS X/iOS builds are hopeless for that, without an archived virtual machine.
-
-There are specific additional steps for [Adobe AIR](https://github.com/pingnak/AIRvsCocos/wiki/AIR) and [Cocos](https://github.com/pingnak/AIRvsCocos/wiki/Cocos).
-
-## Customizing Things
-
-Each build.xml has a build.properties.  In there, you can rename the project, set up details for the project, custom build settings, etc.  Lots of code comments in there, and the build.xml.
-
-### Setup
-
-If I haven't updated this project in a while, you'll probably want to update setup.xml and setup.properties.  It's mostly just a list of things, to download and unpack, then generate some definitions for Ant scripts and shell scripts to use.  Once you get past the ugly, it is pretty straight-forward.
-
-The files are kept with the project, instead of being made 'global' for your system.  This way you can work on a 'current' game, and 'older' games, with the version of Cocos and all of the SDKs/APIs that you originally built that 'older' game on.
-
-If you're making another project at the same time, you can copy the depends file/folder into that one, instead of re-downloading them.  Or copy from your own backups, since download links come with no guarantee that they'll still exist, later on.
-
-### AIR
-
-The deploy folder is a bit busy.  I just dumped everything in there, wholesale, including the build outputs.  The 'Descriptor-*.xml' files set up platform specific details.  The individual platform folders are for your icons and whatever other platform-specific resources get packaged into the app.
-
-For the 'native' AIR installer, you need to run Windows/OS X to get one or the other.  Android/iOS and AIR apps (that rely on Adobe AIR already being installed) builds don't care what platform they are built on.
-
-I include AIR because it's not only an alternative for building iOS/Android/PC/Mac things, but also because it is handy for building tools, like ones to export 2D artwork from Flash.
-
-### Cocos
-
-The Cocos content goes into a sub-folder, named the same as your project.  Treat the whole thing as 'intermediate files'.  Use the 'src' and the 'res' and the 'myframeworks' folders in the root.  The 'resource.js' and 'project.json' files are generated automatically for each build, and the files are copied+preprocessed into the appropriate locations.
-
-The various icons and details come out from the 'myframeworks' folder, into the variously platform named folders, where you can maintain them.  Add these to version control.  Also, make any changes to 'AndroidManifest.xml' that you need to, if you're going to make an Android build.
-
-The Android build is the only 'universal' build that works on all development platforms supported by Cocos2d-js.  The Cocos\myframeworks\android contains *your* copy of the AndroidManifest and your android key.
-
-For iOS, there is an Xcode project buried in the Cocos\'Example'\frameworks\runtime-src\proj.ios_mac folder.  Under OS X, you'll need to import your mobileprovision and developer certificate, and tweak a few settings in there, especially when you finally get to submitting it to the iTunes store.
 
