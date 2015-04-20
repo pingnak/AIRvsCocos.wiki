@@ -1,17 +1,16 @@
 # Setting up the Adobe AIR SDK
 
 ## General
-The AIR folder has the example for this.  
 
-Download ANT
-https://ant.apache.org/bindownload.cgi
+The AIR folder has the example for an AIR package.
 
-Download AIR SDK
-http://www.adobe.com/devnet/air/air-sdk-download.html
+The AIR/deploy folder is a bit busy.  I just dumped everything in there, wholesale, including the build outputs.  The 'Descriptor-*.xml' files set up platform specific details.  The individual platform folders are for your icons and whatever other platform-specific resources get packaged into the app.
 
-Add the 'bin' folders from both of these to your PATH environment variable, somehow.  From a fresh shell, you should be able to type 'mxmlc' or 'ant', and see the relevant spew about no inputs.
+For the 'native' AIR installer, you need to run Windows/OS X to get one or the other.  Android/iOS and AIR apps (that rely on Adobe AIR already being installed) builds don't care what platform they are built on.
 
-You shouldn't need 'xcode' or the Android developer kit, to build from AIR SDK.
+I include AIR because it's not only an alternative for building iOS/Android/PC/Mac things, but also because it is handy for building tools, like ones to export 2D artwork from Flash.
+
+You DO NOT need 'xcode' or the Android developer kit, to build from AIR SDK, exclusively.
 
 ## 32 Bit Java
 
