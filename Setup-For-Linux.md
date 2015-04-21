@@ -12,4 +12,4 @@ sudo apt-get update; sudo apt-get install -y openjdk-7-jdk ant
 
 Recommended: 
 
-sudo apt-get update; sudo apt-get install -y openjdk-7-jdk ant imagemagick pngquant optipng sox lame audacity gitg
+sudo apt-get update; sudo apt-get install -y openjdk-7-jdk ant gitg imagemagick pngquant optipng sox lame audacity
